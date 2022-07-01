@@ -9,5 +9,5 @@
 
 
 ***
-### Home: [HT22 courses](https://github.com/bcfgothenburg/HT21)
+### Home: [HT22 courses](https://github.com/bcfgothenburg/HT22)
 ***
