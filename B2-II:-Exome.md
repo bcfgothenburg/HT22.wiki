@@ -10,8 +10,9 @@ as well as its visualization.**
 >Your task is to identify possible disease causing mutation for two patients with Alpers syndrome. <br>
 
 ***
+
 <p  align="center">
-<img src="https://github.com/bcfgothenburg/VT18/blob/master/mutation.PNG" width="80%"></p>
+<img src="https://github.com/bcfgothenburg/VT18/blob/master/mutation.PNG" width="40%"></p>
 
 ***
 
@@ -38,6 +39,13 @@ Open ``multiqc_report_raw.html`` in your web browser.
 
 >Q1. How does the sequencing quality looks like? Inspect the different statistics. Is the data worth
 working with? Would you do any trimming on this data?
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+In general it looks ok, worth working with. Data trimming is needed
+```
+</details><br>-->
 
 ## QC trimming (FastX) 
 
@@ -82,6 +90,17 @@ Open the report file from the trimmed data ``multiqc_report_trim.html``.
 >Q2. Is there any improvement on the data quality after filtering?. How many sequences were removed?
 What other trimming strategies would be suitable for any sequencing data? 
 
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+The data quality improved. 
+Around 2M reads were filtered away. 
+Adapter trimming would be another aspect to trim the data
+```
+![](exome_ans_1.png)
+
+
+</details><br>-->
 
 ## Mapping to a reference genome (BWA,Picard) 
 
@@ -125,6 +144,14 @@ java -Xmx16g -jar picard.jar AddOrReplaceReadGroups \
 >Q3. Here we are assigning values at random. 
 What would be more suitable values for the different flags? 
 You can learn what every flag means [here](https://broadinstitute.github.io/picard/command-line-overview.html#AddOrReplaceReadGroups)
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+Values that describe better the protocols used. Metadata is always important to keep as specific as possible
+```
+</details><br>-->
+
 
 Finally we index the ``BAM`` file, so other tools have quick access to it:
 
@@ -170,6 +197,41 @@ Open ``multiqc_report_bam.html`` and inspect the stats.
 are there in each sample?
 
 
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+It is difficult to see since the reads are rounded to M reads, but around 0.02M haven’t been mapped.
+```
+
+![](exome_ans_2.png)
+</details><br>-->
+
+
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+From this report, we can’t say which chr has more coverage, we can say which has more reads, 
+but since the chrs have different lengths, we would need to divide the number of reads 
+by the length of each chr. This can be fetched from the original idxstats file.
+```
+
+![](exome_ans_3.png)
+
+</details><br>-->
+
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+Around 4M are duplicates
+```
+
+<img src="exome_ans_4.png" width="50%">
+
+
+
+</details><br>-->
 
 ## Integrative Genome Viewer - IGV
 
@@ -207,6 +269,16 @@ Load ``AS_2.sort.mkdup.bam.tdf`` and ``AS_ctrl.sort.mkdup.bam.tdf``
 
 >Q5. Are the 3 samples covering the same regions? Do they have the same coverage?
 
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+At first glance the seem to cover the same regions with similar coverage
+```
+![](exome_ans_5.png)
+
+</details><br>-->
+
+
 ## Variant calling with GATK
 
 
@@ -231,6 +303,27 @@ Inspect ``AS_1.gatk.raw.vcf``, get familiar with its information.
 How many SNPs do you 
 have in each sample? Where can you find the coverage of each mutation? Are there any
 insertions/deletions?
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+  
+```{console}
+1/1 -> homozygous and 0/1 -> heterozygous
+
+
+157950 mutations in AS_1, 152730 in AS_2 and190988 in AS_ctrl
+grep ^# -vc AS_1.gatk.raw.vcf 
+  
+
+GT:AD:DP:GQ:PL	0/1:3,3:6:99:139,0,114
+
+
+Insertions are depicted as C->CAG while 
+Deletions are depicted as ACAG->A
+They can be found in all samples
+
+```
+</details><br>-->
 
 SNP-callers emit a number of false-positive mutations, as any prediction program. Some of these false-positives can be 
 detected and rejected by various statistical tests. Filtering or flagging the variant calls 
@@ -257,11 +350,54 @@ Now, have a look at ``AS_1.gatk.raw.flag.vcf``.
 
 Load ``AS_1.gatk.raw.flag.vcf`` in ``IGV``
 
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+
+grep ^# -vc 003_Exome/*raw.flag.filtered.vcf
+
+003_Exome/AS_1.gatk.raw.flag.filtered.vcf:83896
+003_Exome/AS_2.gatk.raw.flag.filtered.vcf:81008
+003_Exome/AS_ctrl.gatk.raw.flag.filtered.vcf:87935
+
+```
+</details><br>-->
+
 >Q8. How are the mutations distributed? Are they all in exons? 
 How do you differentiate between heterozygous and homozygous mutations?
 Some mutations are slightly faded, what does this mean?
 
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+They can be anywhere, in the exons, introns and intergenic regions
+```
 
+![](exome_ans_6.png)
+
+</details><br>-->
+
+
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+Homozygous are depicted in one color (red or cyan) while 
+heterozygous are depicted in 2 colors (red/blue) or one color (blue)
+```
+
+![](exome_ans_7.png)
+
+</details><br>-->
+
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+Faded mutations show a lower sequencing quality
+```
+![](exome_ans_8.png)
+</details><br>-->
 
 ## Variant annotation with the Variant Effect Predictor (VEP)
 
@@ -291,6 +427,19 @@ Once the jobs are done, have a look at the results. You will see:
    * _Download the information_, either in ``VCF``, ``VEP`` or ``TXT`` format as well as query BioMart and extract any information based on either the mutations or the genes to which they belong. 
 
 >Q9. What are the most common variants in terms of ``Consequences`` ? How many genes harbor variants in each sample?
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+Intronic variants are the most common, this can be due to the annotation, besides the actual protocol
+
+AS_1: 83896
+AS_2: 81008
+AS_ctrl: 87935
+
+```
+![](exome_ans_9.png)
+</details><br>-->
 
 ## Variant filtering
 
@@ -338,3 +487,6 @@ you may want to load ``AS_2.gatk.raw.flag.vcf``, ``AS_ctrl.gatk.raw.flag.vcf``, 
 _Developed by Marcela Dávila, 2010._
 _Modified by Marcela Dávila, 2017._
 _Modified by Marcela Dávila, 2021._
+
+
+
