@@ -1,3 +1,4 @@
+
 ### Course: HT22 Bioinformatics 2 (SC00038)
 <hr>
 
@@ -52,6 +53,15 @@ Open ``multiqc_report_rawFastq.html`` in your web browser and inspect it.
 
 >Q1. What are your conclusions about the quality of the sequencing?
 
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```
+Expected graphs, a little per base N content, expected duplication level. Ok!
+```
+
+</details><br>-->
+
+
 ## QC Filtering (TrimGalore)
 
 There are a lot of tools that can help us to trim our data based on quality, either by removing the low quality ends,
@@ -66,6 +76,22 @@ multiqc .
 Have a look at ``multiqc_report_trimgalore.html`` report.
 
 >Q2. How many reads were trimmed? If you didn't use the Universal Illumina adapter, how would you specify your adapter in the command line above? _Hint: Look in the manual page for TrimGalore!_
+
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+~0.4 – 0.9%
+```
+![](/home/xdavma/Documentation/rnaseq_ans_1.png)
+
+```{console}
+To trim my adapter I would need to add -a MY_ADAPTER in the cmd line
+```
+
+![](/home/xdavma/Documentation/rnaseq_ans_2.png)
+
+</details><br>-->
 
 ## Mapping (STAR, samtools, MultiQC)
 	
@@ -96,6 +122,16 @@ Open ``multiqc_report_alignment.html`` in your web browser.
 
 >Q3. Have all the reads been mapped to the reference genome?
 	
+
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+most of them >90%
+```
+![](/home/xdavma/Documentation/rnaseq_ans_3.png)
+</details><br>-->
+
 ## Alignment visualization (IGV)
 
 Open ``IGV`` and load the following files, select a sample and a control:
@@ -112,25 +148,75 @@ Try the ``view-as-pairs`` option.
 
 >Q4. Are the benefits using a “splice-junction-aware” aligner such as STAR visible? How many transcript isoforms are known (in RefSeq) for the BRCA1 gene? Do all of them seem to be expressed in this sample? 
 
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+You can see how the reads split over the introns. 
+
+There are 6 isoforms of the BRCA1 gene. If the first isoform (see fig) is expressed, it is lowly expressed. 
+Just by visual inspection, it is difficult to say which of the other isoforms are expressed 
+since all of them overlap.
+```
+
+
+![](/home/xdavma/Documentation/rnaseq_ans_4.png)
+
+
+</details><br>-->
+
 Color the alignment by ``First of pair strand``
 
 >Q5. Is this dataset “stranded” or “unstranded”? 
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+Reverse stranded
+```
+
+![](/home/xdavma/Documentation/rnaseq_ans_5.png)
+</details><br>-->
+
 
 Right-click in the ``tdf track``. Select ``Set Data Range`` and set ``Max`` to 10000.
 
 >Q6. Are there any genes with exceptional expression level? Which ones? Are they annotated? What kind of genes are they?
 
-Zoom in one of these genes. <br>On the tool bar, find and click the ``Define a Region of Interest`` icon. 
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+A handful. They are not annotated and they might be ncRNAs
+```
+![](/home/xdavma/Documentation/rnaseq_ans_6.png)
+
+</details><br>-->
+
+Zoom in one of these genes.
+<br>On the tool bar, find and click the ``Define a Region of Interest`` icon. 
 <br>In the data panel, click at the start of the gene and then at the end of the gene. You will see a red line. <br>``Right-click`` on the red line and select ``Copy sequence`` (now you have the sequence in the clipboard). 
 <br>Try to annotate the sequence by using for instance [BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch).
 
 >Q7. Could you annotate the sequence?
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+
+![](/home/xdavma/Documentation/rnaseq_ans_8.png)
+
+</details><br>-->
 
 ## Gene quantification (HTSeq)
 
 Counting reads that map to a gene may sound trivial. [HTseq-count](http://htseq.readthedocs.io/en/master/count.html), a python package that help us to process data from high-throughput sequencing assays, has a nice [figure](https://htseq.readthedocs.io/en/master/_images/count_modes.png) illustrating different cases. 
 
 >Q8. Would you prefer any of the 3 modes (union, intersection_strict, intersection_nonempty) as counting strategy? Why?
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+It depends on what we want to quantify
+```
+</details><br>-->
 
 This command line summarizes the data at the gene level by simply 
 counting the number of reads (or read pairs) mapped to the exons of each gene:
@@ -145,6 +231,15 @@ htseq-count \
 ```
 >Q9. Why are using ``reverse`` as strand-specific assay?
 
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+Because the protocol used gives the information of the opposite strand. 
+If you see the picture above, pink should indicate forward while 
+the purple should indicate reverse, but in this case is reversed.
+```
+</details><br>-->
+
 Now, we gather all the counts in a single file, ``geneCounts.txt``, where non-expressed genes (genes where all samples have 1 or less counts) were taken out. This is the 
 input we will need for the DE analysis.
 
@@ -152,12 +247,36 @@ Have a look at the file.
 
 >Q10. Can you identify any DE gene? Is it possible to make any comparison among samples with count data?
 
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+
+It is a little difficult to find DE genes. 
+It would be possible if all the samples had the same amount of reads, 
+but since the sequencing will give you different coverage, 
+you should never compare raw counts.
+```
+
+![](/home/xdavma/Documentation/rnaseq_ans_9.png)
+
+</details><br>-->
+
+
 ## A note on normalization
 
  There are different methods to quantify genes, and there has been a lot of debate as to which is the best one.
 [Here](http://www.rna-seqblog.com/rpkm-fpkm-and-tpm-clearly-explained/) you can find an attempt to clarify some terms.
 
 >Q11. What would you say is the best counting method? RPKM, FKPM, TPM? Why?
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+This is a personal question. However TPM let’s you compare datasets that are sequenced a different time points. 
+And it is the one that big databases are using as standard measurement
+```
+</details><br>-->
+
 
 ## DE analysis (DESeq2)
 
@@ -225,7 +344,7 @@ head(dds)
 
 One of the first things that we need to do is to assess the overall similarity between the samples. We can create a PCA plot:
 
-```
+```r
 # Data transformation
 rld <- rlogTransformation(dds)
 
@@ -252,6 +371,15 @@ pheatmap(sampleDistMtx,
 
 >Q12. Is the clustering consistent with our different groups? 
 
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+yes, though sample VL2 is a somehow different from the patients group, maybe the metadata explains it
+```
+</details><br>-->
+
+
+
 Now we can proceed with the differential expression testing. The ``DESeq`` function does all the hard work, it basically performs three steps:
 
 * Compute a scaling factor for each sample to account for differences in read depth and complexity between samples
@@ -270,10 +398,21 @@ head(res)
 ```
 >Q13. How many genes have you tested? use ``nrow(res)``
 
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+  
+```r
+nrow(res)
+```
+</details><br>-->
+
+
+
 Remember that since we are doing a lot of tests, as many as genes in our experiment, we need to correct our pvalues. ``DESeq`` already did this while testing for differences among our groups, so let's create a histogram of these adjusted pvalues and an MA-plot to inspect if there is any enrichment of DE genes:
 
 ```r
 # Padjusted histogram
+
 breaks=INSERT_A_NUMBER_HERE
 color=INSERT_A_COLOR_HERE
 borderColor=INSERT_A_BODER_COLOR_HERE
@@ -286,6 +425,7 @@ hist(res$padj,
      xlab="padj")
 
 # MA-plot
+
 foldChangeLimit=INSERT_THE_Y_LIMIT_VALUE_HERE
 plotMA(res, 
        main="VL_vs_Ctrl", 
@@ -293,6 +433,14 @@ plotMA(res,
 ```
 
 >Q14. What does the histogram tell you? What are the highest and lowest fold changes (approx) found in our dataset?
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+There are several genes that are statistically differentially expressed. Fold changes around +/- 7
+```
+</details><br>-->
+
 
 There are genes that have very low counts across all the samples, these can't be tested for DE so they end up with an ``NA`` p-adj. Let's remove them:
 
@@ -312,6 +460,16 @@ nrow(res)
 
 >Q15. How many genes were removed?
 
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+26171 – 19511 = 6660
+```
+</details><br>-->
+
+
+
 We can now explore our data a little bit more. We can focus on genes that are significant according to some criteria: false discovery rate (FDR) or log fold change. For example, we can filter the results so that 1% are expected to be false positives (genes with no actual difference in expression):
 
 ```r
@@ -322,16 +480,34 @@ res_sig
 
 >Q16. How many significant genes do you have?
 
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```r
+nrow(res_sig)
+```
+</details><br>-->
+
+
 To see the top 20 most upregulated genes:
 
 ```r
 top=INSERT_NUMBER_HERE
+
 print(as.matrix(res_sig[ order(res_sig$log2FoldChange, decreasing=TRUE),][1:top,]))
 ```
 
 >Q17. Make a note of the genes. 
 
 >Q18. Change the ``decreasing ``argument to ``FALSE``, what type of genes do you get? Make also a note of these genes.
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```r
+
+print(as.matrix(res_sig[ order(res_sig$log2FoldChange, decreasing=FALSE),][1:top,]))
+```
+</details><br>-->
+
 
 It is also important to have a graphical representation of these results. A heatmap of the significantly DE genes can be generated as follows:
 
@@ -351,6 +527,15 @@ pheatmap(sig2heatmap_Mean,
 ```
 
 >Q19.  What does the heatmap tell you?
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+Gene expression of certain genes group the data by type of sample 
+```
+</details><br>-->
+
+
 
 You can of course plot the top 20 most significant genes:
 
@@ -373,13 +558,64 @@ pheatmap(top2heatmap_Mean,
 
 >Q20. What can you conclude from this heatmap?  Are the plotted genes in your top 20 most up/down regulated list? 
 
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+
+```r
+rownames(res_top)
+```
+
+```{console}
+The same as above but now we can see the top players. 
+
+Only the following genes overlap. They are within the upregulated genes
+    ENSG00000178752
+    ENSG00000133742
+                  
+
+UP                 DOWN             
+
+ENSG00000174358   ENSG00000142408
+ENSG00000178752   ENSG00000105366
+ENSG00000268460   ENSG00000138395
+ENSG00000084734   ENSG00000170558
+ENSG00000251095   ENSG00000103355
+ENSG00000124749   ENSG00000122733
+ENSG00000206178   ENSG00000215148
+ENSG00000119630   ENSG00000205927
+ENSG00000237568   ENSG00000261327
+ENSG00000196565   ENSG00000146122
+ENSG00000133742   ENSG00000130433
+ENSG00000224091   ENSG00000130037
+
+
+```
+</details><br>-->
+
+
+
 It is also possible to plot the counts for individual genes:
 
 ```r
 plotCounts(dds, gene="ENSG00000178752", intgroup="condition")
 ```
 
->Q21. Try to plot some other genes
+>Q21. Plot a gene with high pvalue, is there an evident difference between Ctrl and VL?
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+  
+```r
+plotCounts(dds, gene="ENSG00000000457", intgroup="condition")
+```
+
+
+```{console}
+No
+```
+
+</details><br>-->
 
 Adding different types of identifiers to our significant genes help us to use web-based tools, especially when they require a specific identifier (different to the ones we have for instance). Let's use ``R`` this time! 
 
@@ -404,6 +640,13 @@ write.table(res_ann,
             quote=FALSE, 
             na="NA")
 ```
+
+You can of course create table for publishing. For example, you can choose the columns you need and format them:
+
+```r
+knitr::kable(head(res[c(2,5,6,7)]), caption="Top 10 DE genes in Leishmaniasis")
+```
+
 
 ## Gene Ontology analysis 
 
@@ -456,6 +699,16 @@ res_GO
 ```
 
 >Q22. Looking at the object how many significant genes are used in the analysis, why are not all 1227 significant genes used?
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+
+
+```{console}
+933 The rest of the genes are not part of the GO-terms we are screening for.
+
+```
+</details><br>-->
 
 Then we perform the enrichment test. There are several tests, and here we will use ``Kolmogorv Smirnov``. This test is used when you have manipulated data as input (P-values). KS test compares the distribution of P-values expected at random to the observed distribution of P-values. There are different methods to use in topGO, here we use the default one, ``weigth01``, which is a mixture of the methods ``elim`` (a method that goes through the hierarchy of the go terms and discards significant descendant GO-terms if it hits further up) and ``weight`` (a method that compares the significant scores to detect the most significant term in the hierarchy):
 
@@ -541,8 +794,21 @@ res_GO_table_CC
 ```
 -->
 
-
 >Q23. Which is the most significant ``cellular component`` we find? How significant is it based on the KS test?
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+
+
+```{console}
+mitochondrial large ribosomal subunit, 8.6e-07
+
+```
+
+</details><br>
+-->
+
 
 Now, do the same analysis with the final GO class ``molecular function`` (MF). _Hint: you just need to set ``ONT="MF"`` and when running the ``GeneTable()`` function, save it as ``res_GO_table_MF``_
 
@@ -564,7 +830,7 @@ resultKS <- runTest(res_GO,
                     algorithm = "weight01", 
                     statistic = "ks") # Statistical test KS
 
-res_GO_table_MF <- GenTable(res_GO_MF,
+res_GO_table_MF <- GenTable(res_GO,
                             Weigth1_KS = resultKS, 
                             orderBy    = "Weigth1_KS",
                             ranksOf    = "Weigth1_KS",
@@ -577,6 +843,16 @@ res_GO_table_MF
 
 >Q24. Which is the most significant ``molecular function`` we find? How significant is it based on the KS test?
 
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+
+
+```{console}
+structural constituent of ribosome, 3.4e-13
+```
+</details><br>-->
+
+
 Let's merge the top 15 GO terms from each class and view it in a table:
 
 ```r
@@ -586,10 +862,27 @@ Results_Topgo <- cbind(BP=res_GO_table_BP$Term,
                        MF=res_GO_table_MF$Term)
 
 # Visualizing the table
-View(Results_Topgo)
+knitr::kable(Results_Topgo, caption = "Top 15 significant GOs")
+
+
 ```
 
 >Q25. Do you find any hits in the different go terms that are known to be linked to visceral leishmaniasis?
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+
+
+```{console}
+Symptoms: weight loss, weakness, fever, enlarge spleen and liver, decreased productionof blodd cells (anemia), swollen lymph nodes.
+
+cell division
+oxygen transport
+mitochondria related
+
+```
+</details><br>-->
+
 
 
 ***
@@ -598,3 +891,4 @@ View(Results_Topgo)
 ***
 
 _Developed by Sanna Abrahamsson, 2021._
+
