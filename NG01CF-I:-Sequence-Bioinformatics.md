@@ -410,7 +410,7 @@ Save the ``spike protein``:
 Remember we are assuming that our sequence is "unknown". 
 Let's see if we find more information about our protein within NCBI. To do this, first we need to identify if there are any matches in the database so we can infer any possible function. Go to the NCBI's [BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi) webpage.
 
->Q18. Which blast algorithm should we use and why?
+>Q14. Which blast algorithm should we use and why?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -422,7 +422,7 @@ protein blast because we have a protein and we want to search the protein dababa
 ![](masters_bioinf_37.png)
 </details><br>-->
 
->Q19. If instead of using a protein we used the gene sequence, is it necessary to translate the nucleotide sequence (gene) into an aminoacid sequence (protein) before using BLAST?
+>Q15. If instead of using a protein we used the gene sequence, is it necessary to translate the nucleotide sequence (gene) into an aminoacid sequence (protein) before using BLAST?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -447,7 +447,7 @@ No because we could've used blastx, which takes a nucleotide sequence, translate
 </details><br>-->
 
 
->Q20. Based on the description of the matching sequences, what is the name of our protein? Make a note of the Sequence ID of the best matching sequence.
+>Q16. Based on the description of the matching sequences, what is the name of our protein? Make a note of the Sequence ID of the best matching sequence.
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -463,7 +463,7 @@ P0DTC2
 
 Go to the **Graphic Summary** tab:
 
->Q21. Are all the sequences covering the entire length of our protein sequence?
+>Q17. Are all the sequences covering the entire length of our protein sequence?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -478,7 +478,7 @@ No, some are shorter and other have big gaps in between
 
 Go to the **Alignments** tab and scroll down until the last hit is shown. The expected value is quite small (~3e-87), however the identity to our protein is only around 30%:
 
->Q22. Do you think this is a true hit? Why?
+>Q18. Do you think this is a true hit? Why?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -493,7 +493,7 @@ It is a true hit, blast is a local alignment so it doesn't look to match the ent
 
 Go to the **Taxonomy** tab:
 
->Q23. Are the sequences found afecting only human?
+>Q19. Are the sequences found afecting only human?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -507,7 +507,7 @@ No, blast allow us to identify other organisms (when using an inclusive db), thu
 
 
 
->Q24. Are all the sequences from viruses infecting the respiratory system?
+>Q20. Are all the sequences from viruses infecting the respiratory system?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -540,7 +540,7 @@ We will use this file later on.
 
 Go to [UniProt](https://www.uniprot.org/) and use the sequence ID from the best hit we got (you made a note under the Functional annotation with BLAST) and search the database. _We could've blasted the protein as well_:
 
->Q25. What is the UniProt ID for this sequence?
+>Q21. What is the UniProt ID for this sequence?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -554,7 +554,7 @@ SPIKE_SARS2
 
 Have a look at the **Function** section:
 
->Q26. What does ``SPIKE_SARS2`` do? No more than 20 words
+>Q22. What does ``SPIKE_SARS2`` do? No more than 20 words
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -567,7 +567,7 @@ SPIKE_SARS2 attaches and fuses the virus to the human cell via the ACE2 receptor
 
 Go to the **Family & Domains** section. 
 
->Q27. Which domain/region is the responsible for the virus binding to the human cell? _Hint: Browse the table under **Features**_
+>Q23. Which domain/region is the responsible for the virus binding to the human cell? _Hint: Browse the table under **Features**_
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -629,7 +629,7 @@ Go to the **Phylogenetic Tree** tab. Here you will see the graphical representat
 </details><br>-->
 
 
->Q29. Is this phylogenetic distribution similar to the one is shown in the **Extended Data Fig. 5**. This task is quite difficult since we don't have the taxonomy displayed in our sequences (and though there are ways to fix this, it is a little outside of our scope). Use [This document](https://github.com/bcfgothenburg/Images/blob/master/spike_proteins_taxonomy.xlsx) to compare the taxonomy in **Extended Data Fig. 5**. The table displays all 50 proteins in the same order as in your phylogenetic tree (check it just to be sure!). It also has information about their taxonomy.
+>Q24. Is this phylogenetic distribution similar to the one is shown in the **Extended Data Fig. 5**. This task is quite difficult since we don't have the taxonomy displayed in our sequences (and though there are ways to fix this, it is a little outside of our scope). Use [This document](https://github.com/bcfgothenburg/Images/blob/master/spike_proteins_taxonomy.xlsx) to compare the taxonomy in **Extended Data Fig. 5**. The table displays all 50 proteins in the same order as in your phylogenetic tree (check it just to be sure!). It also has information about their taxonomy.
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -672,7 +672,7 @@ Try the following color schemes:
 * ``Colour`` -> ``Percentage Identity``<br>
   Here you can see how each column is colored according to the percentage of the residues that agree with the consensus sequence.
 
->Q30. Is there any particular region(s) where the percentage of Identity is evidently high?
+>Q25. Is there any particular region(s) where the percentage of Identity is evidently high?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -700,7 +700,7 @@ maybe in the second part of the protein
   * Yellow-> Prolines
   * Cyan-> Aromatic
 
->Q31. Is there any particular region(s) where a specific residue category is more evidentt?
+>Q26. Is there any particular region(s) where a specific residue category is more evidentt?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -722,7 +722,7 @@ maybe at the end were several columns are hydrophobic, at the beginning of the s
 * ``Colour`` -> ``Hydrophobicity``<br>
   This is color scale, where the most hydrophobic residues are colored red, while the most hydrophilic are colored blue
 
->Q32. Is there any particular region(s) that are highly hydrophobic/hydrophilic?
+>Q27. Is there any particular region(s) that are highly hydrophobic/hydrophilic?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -775,7 +775,7 @@ In **Extended Data Fig. 7** from the _Wu F. et al._ paper, a partial alignment o
 Let's identify the 2 motifs in our alignment. You could use ``Select`` -> ``Find``, to search for short aminoacid patterns. **Note: have in mind that the sequences the authors used to create the alignment are different from our sequences, so the positions of these key aminoacids/motifs will NOT be the same**
 
 
->Q33. In which sequences did you find the patterns? Are these conserved in other taxonomic groups?
+>Q28. In which sequences did you find the patterns? Are these conserved in other taxonomic groups?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -813,7 +813,7 @@ To visualize the spike protein structure, go to [PDB](https://www.rcsb.org). Sea
 </details><br>-->
 
 
->Q35. Which method was used to elucidate this structure?
+>Q29. Which method was used to elucidate this structure?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -835,7 +835,7 @@ Under **Macromolecules**, there are 2 molecules listed, one is the ``ACE2 recept
 ![](masters_bioinf_68.png)
 </details><br>-->
   
->Q36. Some molecules/reagents are necessary when the 3D structure of molecules are elucidated. In our case, there are four small molecules included in the solution containing the spike protein. List them
+>Q30. Some molecules/reagents are necessary when the 3D structure of molecules are elucidated. In our case, there are four small molecules included in the solution containing the spike protein. List them
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -871,7 +871,7 @@ If you zoom in, you will also see the other molecules and their interactions, de
   This will highlight the residue in the structure view
 * Check all the residues
 
->Q37. Do all the residues interact with ``ACE2``?
+>Q31. Do all the residues interact with ``ACE2``?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -979,7 +979,7 @@ Now you are ready to investigate the phylogenetic relationship of your selected 
 
 
 
->Q38. What is your interpretation of the phylogenetic tree? Does it make sense?
+>Q32. What is your interpretation of the phylogenetic tree? Does it make sense?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -991,9 +991,9 @@ Now you are ready to investigate the phylogenetic relationship of your selected 
 
 </details><br>-->
 
->Q39. Are there any mutations in any of the 2 motifs involved in the interaction with human ``ACE2`` ? (``GGNYN`` AND ``YQAGSTPCNGVEGF``)
+>Q33. Are there any mutations in any of the 2 motifs involved in the interaction with human ``ACE2`` ? (``GGNYN`` AND ``YQAGSTPCNGVEGF``)
 
->Q40. Are there a lot of differences among your sequences? or are they fairly similar?
+>Q34. Are there a lot of differences among your sequences? or are they fairly similar?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
