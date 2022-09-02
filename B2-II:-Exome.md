@@ -467,13 +467,13 @@ __Note: Remember that Excel is famous for converting numbers or gene names into 
 Familiarize yourself with the annotated file.
 
 With all this information, it is possible to narrow down the list of 
-mutations to a handful of SNPs. Open ``AS_2_annotation.txt`` and ``AS_ctrl_annotation.txt`` and start filtering and comparing.
+mutations to a handful of SNPs. Generate ``AS_2_annotation.txt`` and ``AS_ctrl_annotation.txt`` and start filtering and comparing.
 
 >Q10. Which are your candidate genes? What was your filtering strategy?
 
 Once you have your list, visual inspection of your candidates helps 
 in assessing them further. Have a look at your candidates in ``IGV``, 
-you may want to load ``AS_2.gatk.raw.flag.vcf``, ``AS_ctrl.gatk.raw.flag.vcf``, ``AS_2.sort.mkdup.bam`` and ``AS_ctrl.sort.mkdup.bam``. 
+you may want to load ``AS_2.gatk.raw.flag.filtered.vcf``, ``AS_ctrl.gatk.raw.flag.filtered.vcf``, ``AS_2.sort.mkdup.bam`` and ``AS_ctrl.sort.mkdup.bam``. 
 
 >Q11. Could you filter out some of your candidates with your visual inspection? Which are you final candidate genes? What was your filtering strategy?
 
