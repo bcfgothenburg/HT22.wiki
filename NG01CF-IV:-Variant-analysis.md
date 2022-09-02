@@ -316,7 +316,7 @@ First, upload the ``GRCh30_90.bed`` file which contains only the canonical chrom
 * Select the **bed** file (``GRCh30_90.bed``)
 * **Type** --> ``bed``
 * **Genome** --> ``Human Dec. 2013 (GRCh38/hg38) (hg38)``
-* Click on ``Start`
+* Click on ``Start``
 
 <details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
