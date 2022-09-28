@@ -390,7 +390,7 @@ You will get 3 output files:
 <details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 
-![](https://github.com/bcfgothenburg/Images/blob/master/masters_rna_23_2022.png)
+![](https://github.com/bcfgothenburg/Images/blob/master/masters_rna_map_23_2022.png)
 </details><br>
 
 
@@ -402,7 +402,7 @@ You will get 3 output files:
 <details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 
-![](https://github.com/bcfgothenburg/Images/blob/master/masters_rna_24_2022.png)
+![](https://github.com/bcfgothenburg/Images/blob/master/masters_rna_map_24_2022.png)
 </details><br>
 
 
@@ -415,7 +415,7 @@ You will get 3 output files:
 <details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 
-![](https://github.com/bcfgothenburg/Images/blob/master/masters_rna_25a_2022.png)
+![](https://github.com/bcfgothenburg/Images/blob/master/masters_rna_map_25a_2022.png)
 
 </details><br>
 
