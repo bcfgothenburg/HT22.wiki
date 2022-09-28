@@ -377,7 +377,7 @@ There are several short read aligners that can handle the non-contiguous transcr
 <details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 
-![](https://github.com/bcfgothenburg/Images/blob/master/masters_rna_22_2022.png)
+![](https://github.com/bcfgothenburg/Images/blob/master/masters_rna_map_22_2022.png)
 </details><br>
 
 
