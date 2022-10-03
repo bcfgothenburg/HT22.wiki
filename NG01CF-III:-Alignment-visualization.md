@@ -154,8 +154,10 @@ Besides the reads, you can also view nucleotides. When zooming in (a lot!), you 
 
 ***
 <p  align="center">
-<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_snp1.png " width="30%">
-<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_snp2.png " width="20%">
+
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_snp1.png" width="30%">
+
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_snp2.png" width="20%">
 </p>
 
 ***
@@ -179,7 +181,7 @@ Another type of SNVs are insertions and deletions, these can also be visualized 
 
 ***
 <p  align="center">
-<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_insertion.png " width="30%"></p>
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_insertion.png" width="30%"></p>
 </p>
 
 ***
@@ -190,7 +192,7 @@ Another type of SNVs are insertions and deletions, these can also be visualized 
 
 ***
 <p  align="center">
-<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_deletion.png " width="30%"></p>
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_deletion.png" width="30%"></p>
 </p>
 
 ***
@@ -284,7 +286,7 @@ You probably see a lot of light blue lines connecting the reads in the **RNAseq 
 
 ***
 <p  align="center">
-<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_split_read.png " width="50%"></p>
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_split_read.png" width="50%"></p>
 
 ***
 
@@ -303,7 +305,7 @@ The thickness is proportional with the number of reads spanning a given splice j
 
 ***
 <p  align="center">
-<img src="https://github.com/bcfgothenburg/HT21/blob/main/IGV_splice_junction.png " width="100%"></p>
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/IGV_splice_junction.png" width="100%"></p>
 
 
 ***
@@ -320,7 +322,7 @@ gene.
 
 ***
 <p  align="center">
-<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_isoforms.png " width="100%"></p>
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_isoforms.png" width="100%"></p>
 
 ***
 
