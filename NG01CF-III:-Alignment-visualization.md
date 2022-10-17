@@ -21,7 +21,7 @@ For this practical, these are the files you will be using:
 * RNAseq.bam.bai
 * RNAseq.bam.tdf
 ```
-You find this files in CANVAS under the ``NGS introduction`` module: 
+You find this files in CANVAS under the ``R intro`` module: 
 
 * ``Exome.zip`` 
 * ``RNAseq.zip``
