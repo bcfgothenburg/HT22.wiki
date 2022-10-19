@@ -390,7 +390,7 @@ We can also set up thresholds on different statistics like sequencing depth, all
        * Select both VCF files --> ``VCF-BEDintersect: on data X and data X``
     * **more filters** 
        * **Select the filter type** --> ``Info filter (-f)``
-       * **Specify filtering value** --> ``DP > 30``
+       * **Specify filtering value** --> ``DP > 19``
     * Click **Execute**
 
   
