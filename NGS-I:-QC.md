@@ -152,6 +152,7 @@ Have a look at the files created.
 This is a wrapper for quality and adapter trimming, and makes use of ``cutadapt`` and ``fastqc`` on the fly.
 
 Create a directory called ``Filter_galore`` and save the results from this section there.
+Run ``$TRIMGALORE_HOME/trim_galore --help``. 
 
 Have a look a the files created.
 
