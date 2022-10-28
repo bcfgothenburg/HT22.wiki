@@ -161,7 +161,7 @@ Have a look a the files created.
 This is a tool that generates summary statistics of sequence and quality data and is used to filter, reformat and trim next-generation sequence data. 
 
 Create a directory called ``Filter_prinseq`` and save the results from this section there. 
-Run ``$PRINSEQ_HOME/prinseq_lite``. 
+Run ``$PRINSEQ_HOME/prinseq-lite.pl``. 
 
 Have a look a the files created.
 
