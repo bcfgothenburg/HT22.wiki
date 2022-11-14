@@ -223,7 +223,7 @@ grep ^#  /home/teacher2/cancer_genomics/bundle/dbsnp_138.b37.vcf  > title
 grep ^11 -w  /home/teacher2/cancer_genomics/bundle/dbsnp_138.b37.vcf  > 11
 
 # merging title and data, formatting to add "chr", removing unwanted rows
-cat title 11 more dbsnp_138.b37.chr11.vcf | \
+cat title 11 |  \
      sed 's/^11/chr11/' | \
      sed 's/ID=11/ID=chr11/'  | \
      grep -P  "<ID=[1-9]" -v | \
