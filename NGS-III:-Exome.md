@@ -313,7 +313,7 @@ insertions/deletions?
 Let's convert the VCF file into a tab delimited file. Use ``VariantsToTable`` from ``$GATK_HOME/gatk``:
 
 ```
-$GATK_HOME/gatk \VariantsToTable \
+$GATK_HOME/gatk VariantsToTable \
      --reference $chr11_ref \
      --variant YOUR_SAMPLE.gatk.raw.vcf \
      --fields CHROM \
