@@ -471,7 +471,7 @@ Before running any variant calling, we need to mark duplicates.
 
 ```
 java -jar $PICARD_HOME/picard.jar MarkDuplicates \
-      I=HCC1143.tumor.mkdup.bam \
+      I=HCC1143.tumor.bam \
       O=HCC1143.tumor.mkdup.bam \
       M=HCC1143.tumor.metrics \
 ```
